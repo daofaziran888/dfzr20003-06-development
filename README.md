@@ -69,6 +69,25 @@ npm run dev
 | 传承评估 | `evaluation` | 评估报告 | 评估对象、评估周期、评分结果 |
 | 濒危抢救 | `emer_rescue` | 抢救项目 | 濒危等级、抢救方案、实施团队 |
 
+## 工序教材导出
+
+`工序教材` 工作台（前端 `/courseware`，后端 `app/services/courseware.py`）把
+技艺图谱里已确认的工序、实际用料和工具说明配成可核对的实操教材包，
+供培训方案发班使用：
+
+- `POST /api/courseware/send`：图谱送出教材（预习稿/正式稿）。
+- `GET /api/courseware/packs/{id}/download|export`：下载教材包（CSV 逐项列出工序、用料、工具说明）。
+- `POST /api/courseware/preview-claims`：培训方案领取预习稿。
+- `POST /api/courseware/issues`：办理正式发放，可携配方更正同办；缺件时拒绝。
+- `GET /api/courseware/issues/{发放编号}`：按发放号重取首发材料与原数量。
+- `POST /api/courseware/issues/sign`：学徒签回执。
+- `POST /api/courseware/tooling/{id}/instruction`：补录工具说明。
+- `POST /api/courseware/corrections/apply`：应用配方更正（需旧料单、新版材料、库房回收均已核）。
+
+教材包规则：工序与用料必须同属一份可用配方；预习只要求工序确认，
+缺必需工具说明或原料的包可预习但不可正式发放，且预习稿会列出缺项；
+正式稿按当前可用配方版本生成快照，同一发放编号重复下载始终返回首发材料与原数量。
+
 ## 约定
 
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。

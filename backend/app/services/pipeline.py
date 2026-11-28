@@ -399,5 +399,15 @@ def bootstrap_cross_references() -> dict[str, Any]:
     r = set_emer_rescue_category(1, 1)
     results.append(r)
 
+    # ── 蓝印花布课程：把教材案例里的引用也建全 ──
+    r = set_artisan_craft_category(4, 4); results.append(r)
+    r = set_apprentice_artisan(4, 4); results.append(r)
+    r = set_skill_card_category(4, 4); results.append(r)
+    r = set_raw_material_skill(4, 4); results.append(r)
+    r = set_raw_material_skill(5, 4); results.append(r)
+    r = set_tooling_skill(4, 4); results.append(r)
+    r = set_tooling_skill(5, 4); results.append(r)
+    r = set_training_plan_relations(4, 4, 4); results.append(r)
+
     ok_count = sum(1 for r in results if r["ok"])
     return {"ok": True, "total": len(results), "success": ok_count, "details": results}
